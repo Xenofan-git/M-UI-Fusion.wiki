@@ -1,0 +1,47 @@
+### M-UI Fusion
+
+[Главная / Русский](Home)
+
+- [Первая настройка с нуля](Quick-Start-RU)
+- [Обзор и архитектура](Overview-RU)
+- [Установка и деинсталляция](Installation-RU)
+- [LXC и Proxmox](LXC-RU)
+- [Настройки панели и безопасность](Panel-Settings-RU)
+- [Входящие и исходящие подключения](Connections-RU)
+- [Подписки на VPN-узлы](Subscriptions-RU)
+- [Балансировщики и фильтры](Balancers-RU)
+- [Маршрутизация и Geo](Routing-RU)
+- [DNS и Sniffer](DNS-Sniffer-RU)
+- [Smart Health Monitor](Smart-Health-RU)
+- [Watchdog Mihomo](Watchdog-RU)
+- [Диагностика и журналы](Diagnostics-RU)
+- [TLS, Tailscale и удалённый доступ](Remote-Access-RU)
+- [Резервное копирование и обновление](Backup-Update-RU)
+- [Управление через SSH](SSH-Management-RU)
+- [Клиентские подписки и Multi-control](Client-Subscriptions-RU)
+- [Решение проблем](Troubleshooting-RU)
+
+---
+
+[English home](Home-EN)
+
+- [First setup from scratch](Quick-Start-EN)
+- [Overview and architecture](Overview-EN)
+- [Installation and removal](Installation-EN)
+- [LXC and Proxmox](LXC-EN)
+- [Panel settings and security](Panel-Settings-EN)
+- [Inbounds and outbounds](Connections-EN)
+- [Outbound subscriptions](Subscriptions-EN)
+- [Balancers and filters](Balancers-EN)
+- [Routing and Geo](Routing-EN)
+- [DNS and Sniffer](DNS-Sniffer-EN)
+- [Smart Health Monitor](Smart-Health-EN)
+- [Mihomo Watchdog](Watchdog-EN)
+- [Diagnostics and logs](Diagnostics-EN)
+- [TLS and remote access](Remote-Access-EN)
+- [Backup and updates](Backup-Update-EN)
+- [SSH management](SSH-Management-EN)
+- [Client subscriptions and Multi-control](Client-Subscriptions-EN)
+- [Troubleshooting](Troubleshooting-EN)
+
+[Релиз / Release](https://github.com/Xenofan-git/M-UI-Fusion/releases/tag/v1.0.0)

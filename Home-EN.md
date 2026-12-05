@@ -1,0 +1,36 @@
+# M-UI Fusion — official documentation
+
+[Русская документация](Home) · **English**
+
+M-UI Fusion is an open-source Mihomo management panel based on m-ui v0.3.3, with its own subscription, balancer, routing, monitoring and recovery features. This guide documents **Xenofan-git/M-UI-Fusion**, stable v1.0.0 based on code `81c988c`, not upstream m-ui or HydraRoute Core.
+
+[Repository](https://github.com/Xenofan-git/M-UI-Fusion) · [Download v1.0.0](https://github.com/Xenofan-git/M-UI-Fusion/releases/tag/v1.0.0) · [Quick installation](Installation-EN) · [Backup and updates](Backup-Update-EN)
+
+## User guide
+
+- [First setup from scratch](Quick-Start-EN)
+- [Overview and architecture](Overview-EN)
+- [Installation and removal](Installation-EN)
+- [LXC and Proxmox](LXC-EN)
+- [Panel settings and security](Panel-Settings-EN)
+- [Inbounds and outbounds](Connections-EN)
+- [Outbound subscriptions](Subscriptions-EN)
+- [Balancers and filters](Balancers-EN)
+- [Routing and Geo](Routing-EN)
+- [DNS and Sniffer](DNS-Sniffer-EN)
+- [Smart Health Monitor](Smart-Health-EN)
+- [Mihomo Watchdog](Watchdog-EN)
+- [Diagnostics and logs](Diagnostics-EN)
+- [TLS and remote access](Remote-Access-EN)
+- [Backup and updates](Backup-Update-EN)
+- [SSH management](SSH-Management-EN)
+- [Client subscriptions and Multi-control](Client-Subscriptions-EN)
+- [Troubleshooting](Troubleshooting-EN)
+
+## Important notes
+
+- The panel manages its own Mihomo process; it does not automatically configure OS routes, LTE, Tailscale or firewalls.
+- Smart Health Monitor and Watchdog are separate opt-in mechanisms. External availability tests do not establish that every client connection works.
+- Stable v1.0.0 assets can be refreshed under the same version. Download the installer from Releases; the new web updater compares build checksums.
+
+This guide is based on the fork's code and acceptance tests. Upstream: [RomanovCaesar/m-ui](https://github.com/RomanovCaesar/m-ui); core: [MetaCubeX/mihomo](https://github.com/MetaCubeX/mihomo). GPL-3.0. Use only in authorized networks.
