@@ -43,7 +43,14 @@ Example from a client with access to an unauthenticated test listener:
 ```bash
 curl --proxy socks5h://192.168.1.50:2090 --max-time 15 https://example.com/ -o /dev/null -w '%{http_code}\n'
 ```
-Use actual values and configure authentication in the client. Never publish credentials. A response alone does not establish route choice: inspect Mihomo connections/logs for a direct and a proxy-routed request, compare with a direct baseline and optionally verify egress IP through an authorized service.
+
+For a Mixed inbound with authentication (run interactively in a terminal):
+```bash
+curl --proxy socks5h://192.168.1.50:2090 --proxy-user 'PROXY_USER' --max-time 15 https://example.com/ -o /dev/null -w '%{http_code}\n'
+```
+Replace PROXY_USER with the proxy username and use your actual address and port. curl prompts for the password separately; do not put it in the command.
+
+A response alone does not establish route choice: inspect Mihomo connections/logs for a direct and a proxy-routed request, compare with a direct baseline and optionally verify egress IP through an authorized service.
 
 ## 7. Optional monitoring
 
