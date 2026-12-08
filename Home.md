@@ -11,6 +11,7 @@ M-UI Fusion — открытая панель управления Mihomo на �
 - [Первая настройка с нуля](Quick-Start-RU)
 - [Обзор и архитектура](Overview-RU)
 - [Установка и деинсталляция](Installation-RU)
+- [Docker: установка и обслуживание](Docker-RU)
 - [LXC и Proxmox](LXC-RU)
 - [Настройки панели и безопасность](Panel-Settings-RU)
 - [Входящие и исходящие подключения](Connections-RU)

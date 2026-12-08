@@ -11,6 +11,7 @@ M-UI Fusion is an open-source Mihomo management panel based on m-ui v0.3.3, with
 - [First setup from scratch](Quick-Start-EN)
 - [Overview and architecture](Overview-EN)
 - [Installation and removal](Installation-EN)
+- [Docker: installation and maintenance](Docker-EN)
 - [LXC and Proxmox](LXC-EN)
 - [Panel settings and security](Panel-Settings-EN)
 - [Inbounds and outbounds](Connections-EN)
