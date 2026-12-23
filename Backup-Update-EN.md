@@ -10,7 +10,7 @@ Update panel checks the official stable release and BINARY-SHA256SUMS for same-v
 
 ## SSH update
 
-Older builds need the official installer from [release assets](https://github.com/Xenofan-git/M-UI-Fusion/releases/tag/v1.0.0), not old tag source. Use --update as described in [Installation](Installation-EN). Existing Mihomo is retained unless --update-mihomo is requested.
+Older builds need the official installer from [release assets](https://github.com/Xenofan-git/M-UI-Fusion/releases/tag/v1.0.2), not old tag source. Use --update as described in [Installation](Installation-EN). Existing Mihomo is retained unless --update-mihomo is requested.
 
 ```bash
 sudo sha256sum /usr/local/m-ui/m-ui
@@ -20,4 +20,6 @@ sudo m-ui status
 
 Compare actual digest to BINARY-SHA256SUMS for the architecture. On detected errors the installer attempts rollback; if incomplete, use retained recovery files and independent backup, not clean reinstall over working data.
 
-Verify login, URL, subscriptions, groups, rules, inbounds, core, TLS, monitoring, autostart, real traffic and logs. A version number alone cannot verify a refreshed v1.0.0 build.
+Verify login, URL, subscriptions, groups, rules, inbounds, core, TLS, monitoring, autostart, real traffic and logs. Verify the actual binary SHA-256, not just its version.
+
+Disable TProxy before downgrading to a binary without TProxy support; see [guide](TProxy-EN).

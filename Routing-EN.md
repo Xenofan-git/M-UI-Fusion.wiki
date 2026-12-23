@@ -31,3 +31,7 @@ Use actual group names/categories. Save and apply, then test real traffic and th
 Use the panel's GeoIP/GeoSite/MetaDB update functions. Retain verified data and check categories after refresh. Do not assume Xray and Mihomo databases are interchangeable. DIRECT follows host routes; panel rules do not automatically switch router WANs or intercept all LAN traffic.
 
 [DNS and Sniffer](DNS-Sniffer-EN) · [Balancers](Balancers-EN).
+
+## Transparent routing
+
+For native Linux v1.0.2 see [TProxy settings](TProxy-EN). Off by default.

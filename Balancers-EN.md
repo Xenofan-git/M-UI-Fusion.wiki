@@ -23,8 +23,10 @@ Create or edit a subscription balancer and link one or more sources. The table c
 
 ## Testing and actual selection
 
-Poll servers streams checks of saved members via local Mihomo API and can be stopped. Online status uses proxy checks, not ICMP. Sort columns and inspect latency, status and active candidate. Current outbound is the running core's now value for URL Test/Fallback/Select; Load Balance may have no single candidate. A failed latency test does not erase the active name.
+Poll servers streams checks of saved members via local Mihomo API and can be stopped. Online status uses proxy checks, not ICMP. The table shows separate ICMP ping and proxied delay; missing ICMP does not make a proxy unhealthy. For fallback groups, reorder priority with one-step arrows; Primary marks the preferred first member. Current outbound is the running core's now value for URL Test/Fallback/Select; Load Balance may have no single current outbound. A failed latency test does not erase the active name.
 
 Smart Health may replace the native schedule for eligible groups. See [Smart Health](Smart-Health-EN). Assign a group through routing rules; creating it does not automatically redirect traffic.
 
 [Subscriptions](Subscriptions-EN) · [Routing](Routing-EN).
+
+Since v1.0.2, selected SOCKS5 nodes can have independent intervals in [Smart Health Monitor](Smart-Health-EN).

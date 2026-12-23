@@ -11,7 +11,7 @@ Linux с работающим systemd или OpenRC, доступ к GitHub и �
 Выполните на целевом сервере по SSH или в консоли контейнера:
 
 ```bash
-bash -c 'set -eu; export PATH="$PATH:/usr/sbin:/sbin"; admin=(); if ((EUID != 0)); then command -v sudo >/dev/null || { echo "Run as root or use an authorized sudo account" >&2; exit 1; }; admin=(sudo); fi; if ! command -v curl >/dev/null || { [ ! -s /etc/ssl/certs/ca-certificates.crt ] && [ ! -s /etc/pki/tls/certs/ca-bundle.crt ] && [ ! -s /etc/ssl/cert.pem ]; }; then command -v apt-get >/dev/null || { echo "Install curl and CA certificates with your package manager" >&2; exit 1; }; "${admin[@]}" apt-get update; "${admin[@]}" apt-get install -y --no-install-recommends curl ca-certificates; fi; f=$(mktemp); trap "rm -f -- $(printf %q "$f")" EXIT; curl -fsSL --proto "=https" --proto-redir "=https" --retry 3 https://github.com/Xenofan-git/M-UI-Fusion/releases/download/v1.0.0/install.sh -o "$f"; bash -n "$f"; "${admin[@]}" bash "$f" --version v1.0.0'
+bash -c 'set -eu; export PATH="$PATH:/usr/sbin:/sbin"; admin=(); if ((EUID != 0)); then command -v sudo >/dev/null || { echo "Run as root or use an authorized sudo account" >&2; exit 1; }; admin=(sudo); fi; if ! command -v curl >/dev/null || { [ ! -s /etc/ssl/certs/ca-certificates.crt ] && [ ! -s /etc/pki/tls/certs/ca-bundle.crt ] && [ ! -s /etc/ssl/cert.pem ]; }; then command -v apt-get >/dev/null || { echo "Install curl and CA certificates with your package manager" >&2; exit 1; }; "${admin[@]}" apt-get update; "${admin[@]}" apt-get install -y --no-install-recommends curl ca-certificates; fi; f=$(mktemp); trap "rm -f -- $(printf %q "$f")" EXIT; curl -fsSL --proto "=https" --proto-redir "=https" --retry 3 https://github.com/Xenofan-git/M-UI-Fusion/releases/download/v1.0.2/install.sh -o "$f"; bash -n "$f"; "${admin[@]}" bash "$f" --version v1.0.2'
 ```
 
 На минимальном Debian/Ubuntu команда сама установит curl и ca-certificates при отсутствии. Установщик проверяет архитектуру, зависимости, систему инициализации и свободное место, скачивает архив, сверяет SHA256SUMS, проверяет запускаемость бинарников. Mihomo устанавливается при необходимости.
@@ -27,9 +27,9 @@ bash -c 'set -eu; export PATH="$PATH:/usr/sbin:/sbin"; admin=(); if ((EUID != 0)
 ```bash
 workdir=$(mktemp -d)
 curl -fsSL --proto '=https' --proto-redir '=https' --retry 3 \
-  https://github.com/Xenofan-git/M-UI-Fusion/releases/download/v1.0.0/install.sh -o "$workdir/install.sh" &&
+  https://github.com/Xenofan-git/M-UI-Fusion/releases/download/v1.0.2/install.sh -o "$workdir/install.sh" &&
 bash -n "$workdir/install.sh" &&
-sudo bash "$workdir/install.sh" --version v1.0.0 --port 34567 --access lan --no-ssl
+sudo bash "$workdir/install.sh" --version v1.0.2 --port 34567 --access lan --no-ssl
 ```
 
 От root уберите sudo. Порт 34567 — пример, не обязательный порт. `--access lan` — 0.0.0.0; `--access local` — 127.0.0.1; `--listen-ip` — конкретный адрес; `--no-ssl` пропускает TLS. Все параметры: `bash "$workdir/install.sh" --help`. Не открывайте HTTP в интернет.
@@ -45,9 +45,9 @@ sudo bash "$workdir/install.sh" --version v1.0.0 --port 34567 --access lan --no-
 
 Для автоматизации после скачивания скрипта выберите **одно** действие:
 ```bash
-sudo bash "$workdir/install.sh" --version v1.0.0 --update
-sudo bash "$workdir/install.sh" --version v1.0.0 --reinstall
-sudo bash "$workdir/install.sh" --version v1.0.0 --remove
+sudo bash "$workdir/install.sh" --version v1.0.2 --update
+sudo bash "$workdir/install.sh" --version v1.0.2 --reinstall
+sudo bash "$workdir/install.sh" --version v1.0.2 --remove
 ```
 
 При удалении `--remove` сохраняет /usr/local/m-ui/data. Для восстановления с прежними настройками заново скачайте скрипт и примените --update. Полная деинсталляция с данными возможна через `sudo m-ui uninstall` (пункт 13); второй запрос отдельно подтверждает уничтожение данных. N сохраняет их. Прежде чем подтвердить полное удаление, экспортируйте копию вне каталога установки. Не удаляйте чужие службы и внешние TLS-ключи.

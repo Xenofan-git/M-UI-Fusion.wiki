@@ -2,9 +2,9 @@
 
 **Русский** · [English documentation](Home-EN)
 
-M-UI Fusion — открытая панель управления Mihomo на основе m-ui v0.3.3, с собственными механизмами подписок, балансировщиков, маршрутизации, мониторинга и восстановления ядра. Это руководство описывает именно форк **Xenofan-git/M-UI-Fusion**, стабильную сборку v1.0.0 на базе кода `81c988c`, а не оригинальный m-ui и не HydraRoute Core.
+M-UI Fusion — открытая панель управления Mihomo на основе m-ui v0.3.3, с собственными механизмами подписок, балансировщиков, маршрутизации, мониторинга и восстановления ядра. Это руководство описывает именно форк **Xenofan-git/M-UI-Fusion**, стабильную ветку v1.0.2, а не оригинальный m-ui и не HydraRoute Core.
 
-[Репозиторий](https://github.com/Xenofan-git/M-UI-Fusion) · [Скачать v1.0.0](https://github.com/Xenofan-git/M-UI-Fusion/releases/tag/v1.0.0) · [Быстрая установка](Installation-RU) · [Обновление и резервные копии](Backup-Update-RU)
+[Репозиторий](https://github.com/Xenofan-git/M-UI-Fusion) · [Скачать v1.0.2](https://github.com/Xenofan-git/M-UI-Fusion/releases/tag/v1.0.2) · [Быстрая установка](Installation-RU) · [Обновление и резервные копии](Backup-Update-RU)
 
 ## Руководство пользователя
 
@@ -19,6 +19,7 @@ M-UI Fusion — открытая панель управления Mihomo на �
 - [Балансировщики и фильтры](Balancers-RU)
 - [Маршрутизация и Geo](Routing-RU)
 - [DNS и Sniffer](DNS-Sniffer-RU)
+- [Настройки TProxy](TProxy-RU)
 - [Smart Health Monitor](Smart-Health-RU)
 - [Watchdog Mihomo](Watchdog-RU)
 - [Диагностика и журналы](Diagnostics-RU)
@@ -30,8 +31,8 @@ M-UI Fusion — открытая панель управления Mihomo на �
 
 ## Что важно знать
 
-- M-UI Fusion управляет собственным ядром Mihomo, но не перенастраивает автоматически системную маршрутизацию, LTE, Tailscale или firewall.
+- M-UI Fusion не меняет системную маршрутизацию, LTE и Tailscale по умолчанию. При явном включении TProxy создаёт только собственные правила для выбранного LAN-интерфейса.
 - Smart Health Monitor и Watchdog — отдельные, настраиваемые механизмы. Мониторинг внешних ресурсов не доказывает доступность каждого клиентского соединения.
-- Публичные релизные файлы v1.0.0 могут быть обновлены без изменения номера версии. Скачивайте установщик из Releases; веб-обновлятор сравнивает контрольные суммы сборок.
+- Скачивайте установщик из Releases; веб-обновлятор сравнивает контрольные суммы сборок. [Изменения v1.0.2](https://github.com/Xenofan-git/M-UI-Fusion/releases/tag/v1.0.2).
 
 Документация составлена по коду и испытаниям нашего форка. Исходный проект: [RomanovCaesar/m-ui](https://github.com/RomanovCaesar/m-ui), ядро: [MetaCubeX/mihomo](https://github.com/MetaCubeX/mihomo). Лицензия GPL-3.0. Используйте систему только в разрешённых сетях.

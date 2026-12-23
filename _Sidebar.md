@@ -13,6 +13,7 @@
 - [Балансировщики и фильтры](Balancers-RU)
 - [Маршрутизация и Geo](Routing-RU)
 - [DNS и Sniffer](DNS-Sniffer-RU)
+- [Настройки TProxy](TProxy-RU)
 - [Smart Health Monitor](Smart-Health-RU)
 - [Watchdog Mihomo](Watchdog-RU)
 - [Диагностика и журналы](Diagnostics-RU)
@@ -37,6 +38,7 @@
 - [Balancers and filters](Balancers-EN)
 - [Routing and Geo](Routing-EN)
 - [DNS and Sniffer](DNS-Sniffer-EN)
+- [TProxy settings](TProxy-EN)
 - [Smart Health Monitor](Smart-Health-EN)
 - [Mihomo Watchdog](Watchdog-EN)
 - [Diagnostics and logs](Diagnostics-EN)
@@ -46,4 +48,4 @@
 - [Client subscriptions and Multi-control](Client-Subscriptions-EN)
 - [Troubleshooting](Troubleshooting-EN)
 
-[Релиз / Release](https://github.com/Xenofan-git/M-UI-Fusion/releases/tag/v1.0.0)
+[Релиз / Release](https://github.com/Xenofan-git/M-UI-Fusion/releases/tag/v1.0.2)

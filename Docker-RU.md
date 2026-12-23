@@ -10,10 +10,10 @@
 
 ### Установка одной командой
 
-Следующая команда предназначена для Docker-пакета [v1.0.0](https://github.com/Xenofan-git/M-UI-Fusion/releases/tag/v1.0.0) и работает после появления в нём файла `docker-install.sh`. Установщик загружает готовый образ `ghcr.io/xenofan-git/m-ui-fusion:v1.0.0` для своей архитектуры, настраивает автозапуск контейнера и перед успехом проверяет доступность страницы входа и Mihomo.
+Следующая команда предназначена для Docker-пакета [v1.0.2](https://github.com/Xenofan-git/M-UI-Fusion/releases/tag/v1.0.2) и работает после появления в нём файла `docker-install.sh`. Установщик загружает готовый образ `ghcr.io/xenofan-git/m-ui-fusion:v1.0.2` для своей архитектуры, настраивает автозапуск контейнера и перед успехом проверяет доступность страницы входа и Mihomo.
 
 ~~~bash
-bash -c 'set -eu; export PATH="$PATH:/usr/sbin:/sbin"; admin=(); if ((EUID != 0)); then command -v sudo >/dev/null || { echo "Run as root or use an authorized sudo account" >&2; exit 1; }; admin=(sudo); fi; if ! command -v curl >/dev/null || { [ ! -s /etc/ssl/certs/ca-certificates.crt ] && [ ! -s /etc/pki/tls/certs/ca-bundle.crt ] && [ ! -s /etc/ssl/cert.pem ]; }; then . /etc/os-release; case "$ID" in debian|ubuntu) ;; *) echo "Install curl and CA certificates with your package manager" >&2; exit 1;; esac; "${admin[@]}" apt-get -o Acquire::Retries=3 -o DPkg::Lock::Timeout=120 update; "${admin[@]}" apt-get -o DPkg::Lock::Timeout=120 install -y --no-install-recommends --no-upgrade --no-remove curl ca-certificates; fi; f=$(mktemp); trap "rm -f -- $(printf %q "$f")" EXIT; curl -fsSL --proto "=https" --proto-redir "=https" --retry 3 https://github.com/Xenofan-git/M-UI-Fusion/releases/download/v1.0.0/docker-install.sh -o "$f"; bash -n "$f"; "${admin[@]}" bash "$f"'
+bash -c 'set -eu; export PATH="$PATH:/usr/sbin:/sbin"; admin=(); if ((EUID != 0)); then command -v sudo >/dev/null || { echo "Run as root or use an authorized sudo account" >&2; exit 1; }; admin=(sudo); fi; if ! command -v curl >/dev/null || { [ ! -s /etc/ssl/certs/ca-certificates.crt ] && [ ! -s /etc/pki/tls/certs/ca-bundle.crt ] && [ ! -s /etc/ssl/cert.pem ]; }; then . /etc/os-release; case "$ID" in debian|ubuntu) ;; *) echo "Install curl and CA certificates with your package manager" >&2; exit 1;; esac; "${admin[@]}" apt-get -o Acquire::Retries=3 -o DPkg::Lock::Timeout=120 update; "${admin[@]}" apt-get -o DPkg::Lock::Timeout=120 install -y --no-install-recommends --no-upgrade --no-remove curl ca-certificates; fi; f=$(mktemp); trap "rm -f -- $(printf %q "$f")" EXIT; curl -fsSL --proto "=https" --proto-redir "=https" --retry 3 https://github.com/Xenofan-git/M-UI-Fusion/releases/download/v1.0.2/docker-install.sh -o "$f"; bash -n "$f"; "${admin[@]}" bash "$f"'
 ~~~
 
 Сохраните полный URL и учётные данные новой установки в менеджере паролей. Не копируйте итоговый блок и необработанный журнал контейнера в публичные обсуждения. Для проверки файла перед запуском скачайте опубликованный установщик и его манифест в закрытый каталог:
@@ -22,7 +22,7 @@ bash -c 'set -eu; export PATH="$PATH:/usr/sbin:/sbin"; admin=(); if ((EUID != 0)
 umask 077
 workdir=$(mktemp -d)
 cd "$workdir"
-base=https://github.com/Xenofan-git/M-UI-Fusion/releases/download/v1.0.0
+base=https://github.com/Xenofan-git/M-UI-Fusion/releases/download/v1.0.2
 curl -fsSL --proto '=https' --proto-redir '=https' --retry 3 "$base/docker-install.sh" -o docker-install.sh &&
 curl -fsSL --proto '=https' --proto-redir '=https' --retry 3 "$base/DOCKER-SHA256SUMS" -o DOCKER-SHA256SUMS &&
 grep -E '^[0-9a-f]{64}  docker-install\.sh$' DOCKER-SHA256SUMS | sha256sum --strict -c - &&
@@ -73,3 +73,5 @@ sudo docker restart m-ui-fusion
 Docker внутри LXC зависит от разрешений и поддержки ядра именно хоста: нужны рабочие namespaces, cgroups, сеть и хранилище Docker. Скрипт не выдаёт контейнеру привилегии и не меняет параметры Proxmox/LXC. Если Docker daemon не запускается в LXC, используйте ВМ или штатную Linux/LXC-установку. TUN/прозрачная маршрутизация не входят в базовый Docker-сценарий; не ослабляйте изоляцию ради обычных HTTP/SOCKS5/Mixed-входов.
 
 [Подробная информация об удалённом доступе](https://github.com/Xenofan-git/M-UI-Fusion/wiki/Remote-Access-RU) · [Нативная установка](https://github.com/Xenofan-git/M-UI-Fusion/wiki/Installation-RU).
+
+**TProxy v1.0.2:** нативный Linux; в Docker не поддерживается. Не ослабляйте изоляцию Docker. [Подробнее](TProxy-RU).
