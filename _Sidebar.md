@@ -48,4 +48,4 @@
 - [Client subscriptions and Multi-control](Client-Subscriptions-EN)
 - [Troubleshooting](Troubleshooting-EN)
 
-[Релиз / Release](https://github.com/Xenofan-git/M-UI-Fusion/releases/tag/v1.0.2)
+[Релиз / Release](https://github.com/Xenofan-git/M-UI-Fusion/releases/tag/v1.0.3)

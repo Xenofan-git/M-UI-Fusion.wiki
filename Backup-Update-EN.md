@@ -10,7 +10,7 @@ Update panel checks the official stable release and BINARY-SHA256SUMS for same-v
 
 ## SSH update
 
-Older builds need the official installer from [release assets](https://github.com/Xenofan-git/M-UI-Fusion/releases/tag/v1.0.2), not old tag source. Use --update as described in [Installation](Installation-EN). Existing Mihomo is retained unless --update-mihomo is requested.
+Older builds need the official installer from [release assets](https://github.com/Xenofan-git/M-UI-Fusion/releases/tag/v1.0.3), not old tag source. Use --update as described in [Installation](Installation-EN). Existing Mihomo is retained unless --update-mihomo is requested.
 
 ```bash
 sudo sha256sum /usr/local/m-ui/m-ui

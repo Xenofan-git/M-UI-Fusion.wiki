@@ -2,9 +2,9 @@
 
 [Русская документация](Home) · **English**
 
-M-UI Fusion is an open-source Mihomo management panel based on m-ui v0.3.3, with its own subscription, balancer, routing, monitoring and recovery features. This guide documents **Xenofan-git/M-UI-Fusion**, stable v1.0.2, not upstream m-ui or HydraRoute Core.
+M-UI Fusion is an open-source Mihomo management panel based on m-ui v0.3.3, with its own subscription, balancer, routing, monitoring and recovery features. This guide documents **Xenofan-git/M-UI-Fusion**, stable v1.0.3, not upstream m-ui or HydraRoute Core.
 
-[Repository](https://github.com/Xenofan-git/M-UI-Fusion) · [Download v1.0.2](https://github.com/Xenofan-git/M-UI-Fusion/releases/tag/v1.0.2) · [Quick installation](Installation-EN) · [Backup and updates](Backup-Update-EN)
+[Repository](https://github.com/Xenofan-git/M-UI-Fusion) · [Download v1.0.3](https://github.com/Xenofan-git/M-UI-Fusion/releases/tag/v1.0.3) · [Quick installation](Installation-EN) · [Backup and updates](Backup-Update-EN)
 
 ## User guide
 
@@ -33,6 +33,6 @@ M-UI Fusion is an open-source Mihomo management panel based on m-ui v0.3.3, with
 
 - The panel manages its own Mihomo process and leaves OS routes, LTE and Tailscale unchanged by default. Explicitly enabling TProxy creates only its scoped ingress LAN rules.
 - Smart Health Monitor and Watchdog are separate opt-in mechanisms. External availability tests do not establish that every client connection works.
-- Download the installer from Releases; the web updater compares build checksums. [v1.0.2 changes](https://github.com/Xenofan-git/M-UI-Fusion/releases/tag/v1.0.2).
+- Download the installer from Releases; the web updater compares build checksums. [v1.0.3 changes](https://github.com/Xenofan-git/M-UI-Fusion/releases/tag/v1.0.3).
 
 This guide is based on the fork's code and acceptance tests. Upstream: [RomanovCaesar/m-ui](https://github.com/RomanovCaesar/m-ui); core: [MetaCubeX/mihomo](https://github.com/MetaCubeX/mihomo). GPL-3.0. Use only in authorized networks.

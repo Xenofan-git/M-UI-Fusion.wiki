@@ -11,7 +11,7 @@ Linux with running systemd or OpenRC, package repositories and GitHub access, fr
 Run on the target server over SSH or in the container console:
 
 ```bash
-bash -c 'set -eu; export PATH="$PATH:/usr/sbin:/sbin"; admin=(); if ((EUID != 0)); then command -v sudo >/dev/null || { echo "Run as root or use an authorized sudo account" >&2; exit 1; }; admin=(sudo); fi; if ! command -v curl >/dev/null || { [ ! -s /etc/ssl/certs/ca-certificates.crt ] && [ ! -s /etc/pki/tls/certs/ca-bundle.crt ] && [ ! -s /etc/ssl/cert.pem ]; }; then command -v apt-get >/dev/null || { echo "Install curl and CA certificates with your package manager" >&2; exit 1; }; "${admin[@]}" apt-get update; "${admin[@]}" apt-get install -y --no-install-recommends curl ca-certificates; fi; f=$(mktemp); trap "rm -f -- $(printf %q "$f")" EXIT; curl -fsSL --proto "=https" --proto-redir "=https" --retry 3 https://github.com/Xenofan-git/M-UI-Fusion/releases/download/v1.0.2/install.sh -o "$f"; bash -n "$f"; "${admin[@]}" bash "$f" --version v1.0.2'
+bash -c 'set -eu; export PATH="$PATH:/usr/sbin:/sbin"; admin=(); if ((EUID != 0)); then command -v sudo >/dev/null || { echo "Run as root or use an authorized sudo account" >&2; exit 1; }; admin=(sudo); fi; if ! command -v curl >/dev/null || { [ ! -s /etc/ssl/certs/ca-certificates.crt ] && [ ! -s /etc/pki/tls/certs/ca-bundle.crt ] && [ ! -s /etc/ssl/cert.pem ]; }; then command -v apt-get >/dev/null || { echo "Install curl and CA certificates with your package manager" >&2; exit 1; }; "${admin[@]}" apt-get update; "${admin[@]}" apt-get install -y --no-install-recommends curl ca-certificates; fi; f=$(mktemp); trap "rm -f -- $(printf %q "$f")" EXIT; curl -fsSL --proto "=https" --proto-redir "=https" --retry 3 https://github.com/Xenofan-git/M-UI-Fusion/releases/download/v1.0.3/install.sh -o "$f"; bash -n "$f"; "${admin[@]}" bash "$f" --version v1.0.3'
 ```
 
 On minimal Debian/Ubuntu the bootstrap installs missing curl and CA certificates. The installer checks architecture, dependencies, init and disk space, downloads and verifies SHA256SUMS, and validates runnable binaries. Mihomo is installed if needed.
@@ -27,9 +27,9 @@ With curl installed, download the official release script:
 ```bash
 workdir=$(mktemp -d)
 curl -fsSL --proto '=https' --proto-redir '=https' --retry 3 \
-  https://github.com/Xenofan-git/M-UI-Fusion/releases/download/v1.0.2/install.sh -o "$workdir/install.sh" &&
+  https://github.com/Xenofan-git/M-UI-Fusion/releases/download/v1.0.3/install.sh -o "$workdir/install.sh" &&
 bash -n "$workdir/install.sh" &&
-sudo bash "$workdir/install.sh" --version v1.0.2 --port 34567 --access lan --no-ssl
+sudo bash "$workdir/install.sh" --version v1.0.3 --port 34567 --access lan --no-ssl
 ```
 
 Omit sudo as root. Port 34567 is an example. --access lan binds 0.0.0.0, --access local binds 127.0.0.1, --listen-ip selects an assigned address, --no-ssl skips TLS. Run `bash "$workdir/install.sh" --help` for options. Do not expose HTTP publicly.
@@ -46,9 +46,9 @@ Omit sudo as root. Port 34567 is an example. --access lan binds 0.0.0.0, --acces
 For automation choose **one** explicit action after downloading:
 
 ```bash
-sudo bash "$workdir/install.sh" --version v1.0.2 --update
-sudo bash "$workdir/install.sh" --version v1.0.2 --reinstall
-sudo bash "$workdir/install.sh" --version v1.0.2 --remove
+sudo bash "$workdir/install.sh" --version v1.0.3 --update
+sudo bash "$workdir/install.sh" --version v1.0.3 --reinstall
+sudo bash "$workdir/install.sh" --version v1.0.3 --remove
 ```
 
 --remove retains /usr/local/m-ui/data. Download the installer again and use --update to restore previous settings. Full removal with data is available via `sudo m-ui uninstall` (menu 13); the second prompt separately confirms data deletion. N retains it. Export a backup outside the installation directory before confirming full removal. Do not remove unrelated services or external TLS keys.

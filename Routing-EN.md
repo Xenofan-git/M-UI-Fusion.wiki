@@ -34,4 +34,4 @@ Use the panel's GeoIP/GeoSite/MetaDB update functions. Retain verified data and 
 
 ## Transparent routing
 
-For native Linux v1.0.2 see [TProxy settings](TProxy-EN). Off by default.
+For native Linux v1.0.3 see [TProxy settings](TProxy-EN). Off by default.

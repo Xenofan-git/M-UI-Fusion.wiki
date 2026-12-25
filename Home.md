@@ -2,9 +2,9 @@
 
 **Русский** · [English documentation](Home-EN)
 
-M-UI Fusion — открытая панель управления Mihomo на основе m-ui v0.3.3, с собственными механизмами подписок, балансировщиков, маршрутизации, мониторинга и восстановления ядра. Это руководство описывает именно форк **Xenofan-git/M-UI-Fusion**, стабильную ветку v1.0.2, а не оригинальный m-ui и не HydraRoute Core.
+M-UI Fusion — открытая панель управления Mihomo на основе m-ui v0.3.3, с собственными механизмами подписок, балансировщиков, маршрутизации, мониторинга и восстановления ядра. Это руководство описывает именно форк **Xenofan-git/M-UI-Fusion**, стабильную ветку v1.0.3, а не оригинальный m-ui и не HydraRoute Core.
 
-[Репозиторий](https://github.com/Xenofan-git/M-UI-Fusion) · [Скачать v1.0.2](https://github.com/Xenofan-git/M-UI-Fusion/releases/tag/v1.0.2) · [Быстрая установка](Installation-RU) · [Обновление и резервные копии](Backup-Update-RU)
+[Репозиторий](https://github.com/Xenofan-git/M-UI-Fusion) · [Скачать v1.0.3](https://github.com/Xenofan-git/M-UI-Fusion/releases/tag/v1.0.3) · [Быстрая установка](Installation-RU) · [Обновление и резервные копии](Backup-Update-RU)
 
 ## Руководство пользователя
 
@@ -33,6 +33,6 @@ M-UI Fusion — открытая панель управления Mihomo на �
 
 - M-UI Fusion не меняет системную маршрутизацию, LTE и Tailscale по умолчанию. При явном включении TProxy создаёт только собственные правила для выбранного LAN-интерфейса.
 - Smart Health Monitor и Watchdog — отдельные, настраиваемые механизмы. Мониторинг внешних ресурсов не доказывает доступность каждого клиентского соединения.
-- Скачивайте установщик из Releases; веб-обновлятор сравнивает контрольные суммы сборок. [Изменения v1.0.2](https://github.com/Xenofan-git/M-UI-Fusion/releases/tag/v1.0.2).
+- Скачивайте установщик из Releases; веб-обновлятор сравнивает контрольные суммы сборок. [Изменения v1.0.3](https://github.com/Xenofan-git/M-UI-Fusion/releases/tag/v1.0.3).
 
 Документация составлена по коду и испытаниям нашего форка. Исходный проект: [RomanovCaesar/m-ui](https://github.com/RomanovCaesar/m-ui), ядро: [MetaCubeX/mihomo](https://github.com/MetaCubeX/mihomo). Лицензия GPL-3.0. Используйте систему только в разрешённых сетях.
